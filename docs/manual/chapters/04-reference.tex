@@ -1,0 +1,44 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}\label{ch:reference}
+\section{Commands}
+\begin{verbatim}
+iso.py [--version] <command> [options]
+\end{verbatim}
+\begin{description}
+  \item[\texttt{profiles}] List the available profiles.
+  \item[\texttt{doctor [--profile P] [--source DIR] [--toolchain DIR]}] Check the source tree, toolchain, user namespaces, optional emulator files, and free space (at least 12~GiB).
+  \item[\texttt{render [--profile P] [--source DIR] [--build-dir DIR] [--toolchain DIR] [--force]}] Render only. \texttt{--force} ignores validation errors.
+  \item[\texttt{build [same as render] [--out DIR]}] Render and build. Output: the ISO, a \texttt{.sha256} file, and a \texttt{.json} manifest in \texttt{out/}.
+  \item[\texttt{verify --iso FILE [--dir DIR] [--toolchain DIR]}] Extract and inspect an ISO.
+  \item[\texttt{usb list}] List removable USB disks.
+  \item[\texttt{usb burn --iso FILE --device DEV [--yes]}] Write an image. It refuses non-block devices, non-USB disks, and mounted disks, and asks you to type the device path unless \texttt{--yes}.
+\end{description}
+
+\section{Profile File}
+A profile (\texttt{profiles/<name>.toml}) sets:
+\begin{apatable}{Keys of a Profile File}{tab:profile}
+  \begin{tabular}{@{}ll@{}}\toprule \stubhead{Key} & Meaning \\ \midrule
+    \texttt{name}, \texttt{description} & Identifier and text shown in menus \\
+    \texttt{iso\_name}, \texttt{iso\_label}, \texttt{iso\_publisher}, \texttt{iso\_application}, \texttt{iso\_version} & ISO metadata (\texttt{auto} makes a date version) \\
+    \texttt{live\_user}, \texttt{hostname}, \texttt{locale}, \texttt{timezone} & Live system identity \\
+    \texttt{cow\_spacesize} & RAM overlay size, for example \texttt{4G} \\
+    \texttt{boot\_timeout} & Seconds the boot menu waits \\
+    \texttt{source} & Source tree of desktop configurations \\
+    \texttt{badged\_binary} & Path of the prebuilt \texttt{badged} program \\
+    \texttt{machines} & Names of machine files \\
+    \texttt{packages} & Package list of the base image \\ \bottomrule
+  \end{tabular}
+  \tablenote{A machine file (\texttt{profiles/machines/<name>.toml}) has \texttt{name}, \texttt{title}, \texttt{dmi} patterns, \texttt{sway}, \texttt{boot\_order}, extra \texttt{packages}, and \texttt{kernel\_params}.}
+\end{apatable}
+
+\section{Folders}
+\begin{description}
+  \item[\texttt{build/<stamp>-<profile>/}] Build root: snapshot, rendered profile, work, logs.
+  \item[\texttt{build/toolchain/}] Vendored rootless archiso tools.
+  \item[\texttt{build/cache/pacman/pkg/}] Persistent package cache for faster rebuilds.
+  \item[\texttt{out/}] ISO, checksum, and manifest.
+\end{description}
+All of \texttt{build/} and \texttt{out/} are ignored by git.
+
+\section{Kernel Parameters in the Image}
+\texttt{minerva.machine=NAME} selects the layout; \texttt{minerva.renderer=gles2|pixman|vulkan} overrides the renderer. The boot loader editor is enabled so that a parameter can be added at boot.

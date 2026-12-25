@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{archIsoCreation Manual}
+\author{The archIsoCreation Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Documentation of 2026-12-19}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+archIsoCreation renders and builds a live Arch Linux ISO, with one boot entry for each of two laptops, from a profile file and a personal desktop configuration. It runs without administrator rights and offers a command line and a graphical window. This manual explains what the image contains, how to build, check, and write it, how the renderer and builder are organized, the full command and profile reference, and how the project is tested.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

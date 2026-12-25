@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Using the Tool}\label{ch:usage}
+\section{What You Need}
+An Arch Linux computer with about 12~GiB of free disk space. The builder uses the system \texttt{pacman} and a private \emph{user namespace} \parencite{userns}, so \emph{no administrator rights are needed to build}. The archiso tools are kept inside the project (\texttt{build/toolchain/}). If they are missing, install the Arch package \texttt{archiso} with the graphical package manager and select \texttt{/usr} as the toolchain. For the window, the packages \texttt{gtk4} and \texttt{python-gobject} are needed. To try the image on the computer without a USB stick, \texttt{qemu} and \texttt{edk2-ovmf} are optional.
+
+\section{With the Window}
+\begin{enumerate}
+  \item Open the project folder and start \texttt{iso-gui.py}.
+  \item Page \emph{Doctor}: press the check button. It must report ``ok'' for the source folder, the toolchain, and the free space.
+  \item Page \emph{Build}: choose the profile (\texttt{videos}) and press Build. It can take a long time and downloads packages; the log is shown live and Cancel stops the whole process group.
+  \item Page \emph{Verify}: the new ISO is offered automatically; verifying opens the image without running it and checks the live user, the locked administrator password, services, and boot entries.
+  \item Page \emph{USB}: refresh the list, pick the stick, type its path to confirm, and write. The window asks for permission through the system password dialog when it is needed. Only removable USB disks that are not mounted are accepted.
+\end{enumerate}
+
+\section{From a Terminal}
+\begin{verbatim}
+./iso.py doctor
+./iso.py render --profile videos      # inspect the generated profile only
+./iso.py build  --profile videos
+./iso.py verify --iso out/minerva-live-*.iso
+./iso.py usb list
+./iso.py usb burn --iso out/minerva-live-*.iso --device /dev/sdX
+\end{verbatim}
+
+\section{Booting the Image}
+The boot menu waits 30 seconds; any key stops the countdown. Without a key the Lenovo entry starts. The menu lists the Acer entry above it, so press the Up key to choose it. Each entry adds \texttt{minerva.machine=<name>} to the kernel command line, which makes the session pick the matching screen layout. The drivers of both machines are in the same image; the entry changes the layout, not the drivers.
+
+\section{Safety Notes}
+The live user has an empty password and passwordless \texttt{sudo}; the administrator account is locked. Do not use the image on computers you do not control. The source tree contains a streamer configuration with an authentication token; the tool never copies that folder and the build fails if the token appears in the generated files. That token is in the git history of the source tree and should be rotated.

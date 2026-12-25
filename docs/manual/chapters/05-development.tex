@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:development}
+Run the unit tests from the project folder with the standard runner \parencite{pythonunittest}:
+\begin{verbatim}
+PYTHONPATH=src python -m unittest discover -s tests -t . -v
+\end{verbatim}
+There are 21 tests: profile loading, the source allowlist, the snapshot (which must not contain the streamer folder), the generated profile layout and \texttt{profiledef.sh}, JSONC handling, and the command construction of the window. The tests render a profile into a temporary folder; they build no ISO, need no root, and do not touch the network.
+
+Development rules: never build an ISO or burn a stick as part of testing; use \texttt{render} to inspect the result and \texttt{verify} on an existing image. Keep \texttt{SOURCE\_FILES} an allowlist.
+
+\section{The JSONC Fix}
+The Waybar configuration of the source tree is JSONC (JSON with \texttt{//} comments). Both the render step and \texttt{validate\_rendered} parsed it with the strict JSON parser, so every render failed with ``waybar config is not valid JSON after patching''. The helper \texttt{util.strip\_jsonc} removes comments outside strings before the check; the file written into the image keeps its comments, which Waybar accepts. The tests \texttt{test\_comments\_stripped\_strings\_kept} and \texttt{test\_validate\_rendered\_accepts\_jsonc\_waybar} cover it.
+
+\section{Packaging}
+There is no system package. The tool works on the project's own \texttt{profiles/}, \texttt{assets/}, \texttt{build/}, and \texttt{out/} folders and on the author's private source tree, so it is run from the project folder.

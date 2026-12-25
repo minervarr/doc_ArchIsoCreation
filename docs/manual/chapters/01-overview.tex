@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+archIsoCreation is a Python tool that builds one bootable live ISO image of Arch Linux for two specific laptops, a Lenovo IdeaPad 14ARP10 and an Acer Nitro AN515-57. The image starts a Sway desktop for a user called \texttt{live} and is meant for watching and listening to media: Firefox, the fcitx5 input method, and the mpv player are included, creation tools are not. The tool turns a small profile file and the author's personal desktop configuration (the source tree \texttt{14ARP10}) into an \texttt{archiso} profile \parencite{archiso} and runs the archiso builder without root rights.
+
+\section{The Pieces}
+\begin{description}
+  \item[Command line] \texttt{iso.py} (or \texttt{minerva-iso} after installation): doctor, profiles, render, build, verify, and USB commands.
+  \item[Graphical front end] \texttt{iso-gui.py} (\texttt{minerva-iso-gui}): a GTK~4 window that runs the same commands.
+  \item[Profiles] \texttt{profiles/videos.toml} and one file per machine in \texttt{profiles/machines/}.
+  \item[Assets] \texttt{assets/live/}: the files that are written into the image (login, session starter, self-test, messages).
+\end{description}
+
+\section{What Is Not Covered}
+The tool targets UEFI computers only, because the boot loader is systemd-boot \parencite{sdboot} and it is not signed; Secure Boot must be off. The image has no persistence and no disk-encryption support. Hardware-specific behavior (Vulkan and hardware video decoding on the real laptops) has not been tested by the tool; it was validated in an emulator only.

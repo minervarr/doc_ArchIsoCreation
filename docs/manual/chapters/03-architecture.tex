@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:architecture}
+The package \texttt{archiso\_creation} (folder \texttt{src/}) has no dependencies other than the Python standard library; the window needs PyGObject.
+
+\begin{description}
+  \item[\texttt{profiles.py}, \texttt{model.py}] Load a profile TOML file and its machine files into the frozen data classes \texttt{Profile} and \texttt{Machine}.
+  \item[\texttt{render.py}] The core. Takes a snapshot of the source tree through an allowlist (\texttt{SOURCE\_FILES}), copies the archiso baseline, and writes \texttt{profiledef.sh}, \texttt{packages.x86\_64}, \texttt{pacman.conf}, system files, the Sway configurations (one per machine), the user skeleton (Waybar, foot, fcitx5, Firefox, mpv), and the boot entries.
+  \item[\texttt{checks.py}] \texttt{doctor} (host preflight) and \texttt{validate\_rendered} (shell syntax of the generated scripts, Sway validation if available, Waybar configuration syntax, and a scan that secrets did not leak).
+  \item[\texttt{build.py}] Finds the toolchain, builds the environment of the rootless run, runs \texttt{mkarchiso}, and writes the checksum and a JSON manifest next to the ISO.
+  \item[\texttt{verify.py}] Extracts the squashfs and boot files from the ISO and checks them.
+  \item[\texttt{usb.py}] Lists USB disks with \texttt{lsblk} and writes an image with \texttt{dd} after checks and a typed confirmation.
+  \item[\texttt{cli.py}] The argument parser and command dispatch.
+  \item[\texttt{guimodel.py}, \texttt{gui.py}] The window. \texttt{guimodel.py} is pure logic (command lines, parsing of output, USB rows) and is unit tested; \texttt{gui.py} is the GTK code. The window starts the CLI as a child process, so both share one code path.
+  \item[\texttt{util.py}] File helpers, hashing, git information, free space, and \texttt{strip\_jsonc}.
+\end{description}
+
+\section{Render Pipeline}
+\begin{enumerate}
+  \item Snapshot the allowlisted files of the source tree into \texttt{build/<stamp>-<profile>/source} with a \texttt{MANIFEST.json} (git revision and file hashes).
+  \item Copy the archiso baseline profile and remove what does not belong (GRUB, syslinux).
+  \item Write the generated files and patch the source configurations: the idle-lock block of Sway is removed (a film must not lock the screen) and the CachyOS-only \texttt{pwvucontrol} becomes \texttt{pavucontrol} in Waybar.
+  \item Compile the small Waybar clock helper, with a prebuilt fallback.
+  \item Validate, then (for \texttt{build}) hand the profile to \texttt{mkarchiso}.
+\end{enumerate}
+
+\section{Session at Run Time}
+Inside the image, \texttt{minerva-session} reads the machine name from the kernel command line (or from the computer's DMI name), links the right Sway configuration, and starts Sway. It tries the Vulkan renderer first and falls back to GLES2 and then pixman if the compositor exits quickly; the log is \texttt{\textasciitilde/.local/state/minerva/session.log}. A one-shot service, \texttt{minerva-diagnostics}, writes a summary of machine, graphics, audio, and network state to the journal.
