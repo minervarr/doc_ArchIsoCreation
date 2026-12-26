@@ -1,3 +1,5 @@
+> **2026-12-26:** the CLI/GUI (`iso.py`, `iso-gui.py`, `cli.py`, `gui.py`, `guimodel.py`) and `pyproject.toml` moved to `test_ArchIsoBuilder/tools` and `/packaging`; `src_ArchIsoBuilder` keeps the core, profiles and assets. See ESTRUCTURA.tex.
+
 > **SPLIT LAYOUT (2026-12-25).** This project was split into three sibling repositories:
 > `src_ArchIsoBuilder` (Python package, entry points, profiles, live assets), `doc_ArchIsoBuilder` (this
 > one: README, LaTeX manual, archiso wiki copy, agent notes in `.opencode/`) and `test_ArchIsoBuilder`

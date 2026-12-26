@@ -9,4 +9,6 @@ Every project has three repositories: source (code and license only), tests and 
 \item \texttt{test_ArchIsoBuilder}: tests, examples, prototypes and demonstration applications (not products);
 \item \texttt{doc_ArchIsoBuilder}: documentation.
 \end{itemize}
+\section*{2026-12-26: core / front-end split}
+\texttt{src\_ArchIsoBuilder} keeps only the core (\texttt{src/archiso\_creation}: model, profiles, render, build, checks, verify, usb, util), \texttt{profiles/} and \texttt{assets/}. The developer front ends moved to \texttt{test\_ArchIsoBuilder}: \texttt{iso.py}, \texttt{iso-gui.py}, \texttt{cli.py}, \texttt{gui.py}, \texttt{guimodel.py} now under \texttt{tools/} (package \texttt{archiso\_frontends}), \texttt{pyproject.toml} under \texttt{packaging/}. Older chapters and notes in this repository still use the old paths (historical): read \texttt{iso.py} as \texttt{test\_ArchIsoBuilder/tools/iso.py}.
 \end{document}
