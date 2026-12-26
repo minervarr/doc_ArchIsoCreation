@@ -1,15 +1,15 @@
 > **SPLIT LAYOUT (2026-12-25).** This project was split into three sibling repositories:
-> `src-arch-iso-builder` (Python package, entry points, profiles, live assets), `doc-arch-iso-builder` (this
-> one: README, LaTeX manual, archiso wiki copy, agent notes in `.opencode/`) and `test-arch-iso-builder`
+> `src_ArchIsoBuilder` (Python package, entry points, profiles, live assets), `doc_ArchIsoBuilder` (this
+> one: README, LaTeX manual, archiso wiki copy, agent notes in `.opencode/`) and `test_ArchIsoBuilder`
 > (unit tests and a root CMakeLists.txt that runs them with ctest). Old path -> new path:
 >
 > | old (single repo) | new |
 > |---|---|
-> | `src/`, `assets/`, `profiles/`, `iso.py`, `iso-gui.py`, `pyproject.toml` | `src-arch-iso-builder/` (same relative path) |
-> | `README.md`, `docs/`, `.opencode/` | `doc-arch-iso-builder/` (same relative path) |
-> | `tests/` | `test-arch-iso-builder/tests/` |
+> | `src/`, `assets/`, `profiles/`, `iso.py`, `iso-gui.py`, `pyproject.toml` | `src_ArchIsoBuilder/` (same relative path) |
+> | `README.md`, `docs/`, `.opencode/` | `doc_ArchIsoBuilder/` (same relative path) |
+> | `tests/` | `test_ArchIsoBuilder/tests/` |
 >
-> Tests now: `cmake -S test-arch-iso-builder -B build && ctest --test-dir build` (see the header of its
+> Tests now: `cmake -S test_ArchIsoBuilder -B build && ctest --test-dir build` (see the header of its
 > CMakeLists.txt for the external requirements). The rest keeps the old paths (historical). The ignored
 > build outputs of the original (`build/`, `out/`, 97 GB of ISO work) were not part of the split.
 
